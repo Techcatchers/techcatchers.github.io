@@ -696,8 +696,12 @@
    */
   .film {
     --film-ink: var(--color-felt-deep);
-    /* The play button scales with the poster: 76px on a wide one, 44px on a card. */
-    container-type: inline-size;
+    /*
+     * One play button size for every video on a screen. Pressing anywhere on the poster
+     * plays it, so the button only has to be seen: small enough on a phone to leave the
+     * winning number on the trailer's cover clear.
+     */
+    --play-size: 48px;
     position: relative;
     width: 100%;
     max-width: 100%;
@@ -705,6 +709,11 @@
     border-radius: 14px;
     overflow: hidden;
     background: var(--film-ink);
+  }
+  @media (min-width: 768px) {
+    .film {
+      --play-size: 56px;
+    }
   }
   .film-vaultie {
     --film-ink: #08061e;
@@ -753,8 +762,8 @@
   .film .play i {
     position: relative;
     z-index: 1;
-    width: clamp(44px, 24cqi, 76px);
-    height: clamp(44px, 24cqi, 76px);
+    width: var(--play-size);
+    height: var(--play-size);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -765,11 +774,6 @@
     transition:
       transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
       background-color 0.2s ease;
-  }
-  /* Smaller on a phone, so it doesn't cover the winning number on the trailer's cover. */
-  .film-vaultie .play i {
-    width: clamp(44px, 16cqi, 76px);
-    height: clamp(44px, 16cqi, 76px);
   }
   .film .play svg {
     position: relative;
