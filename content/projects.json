@@ -59,10 +59,10 @@
     "id": "inceptiq",
     "name": "INCEPTIQ",
     "kind": "Open source, self-hosted",
-    "summary": "One rule book for a company's business logic, gathered from its code, databases and planning models. Ask for a change in plain words, see what it touches and risks, and get it signed before anyone builds it.",
+    "summary": "One rulebook for a company's business logic, from its code, databases, planning models, project management tools like Jira and other plug-and-play integrations, with zero migration. Ask for a change in plain words, see what it touches and risks, and get it signed before anyone builds it.",
     "highlights": [
-      "Its agents ask about what a request leaves out: they found 97% of the gaps, in each of three runs over 24 cases.",
-      "No AI model states a figure: two models each write a program, code runs both, and a third model judges them blind."
+      "It asks about anything your request leaves out, and consults the right departments. In our tests, it caught 97% of the missing details.",
+      "Its numbers come from code, never an AI's guess: two models write it separately, and a third checks both."
     ],
     "stack": ["Python", "FastAPI", "Postgres", "Google ADK", "LiteLLM", "Next.js"],
     "credit": "solo",
