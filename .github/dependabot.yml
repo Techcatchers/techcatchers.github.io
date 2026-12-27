@@ -14,6 +14,10 @@ updates:
       # eslint-config-next's react, import and jsx-a11y plugins support ESLint up to 9.
       - dependency-name: eslint
         versions: ['>=10.0.0']
+      # Version 6 has no WOFF files, which the link preview and the icons are drawn with,
+      # and its Big Shoulders is narrower: every heading would change.
+      - dependency-name: '@fontsource/*'
+        versions: ['>=6.0.0']
       # @types/node follows the Node runtime in .nvmrc (26): move them together.
       - dependency-name: '@types/node'
         update-types: [version-update:semver-major]
