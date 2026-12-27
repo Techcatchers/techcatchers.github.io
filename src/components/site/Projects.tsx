@@ -10,8 +10,8 @@ const isPlayStore = (href: string) => href.startsWith('https://play.google.com/'
 
 /**
  * Vaultie Trades first, then recent projects, then the 2017 to 2019 work with every
- * write-up and demo. On phones each group of cards is a deck that swipes sideways; from
- * 768px the recent projects are a grid, and the earlier ones stay a deck, like Experience.
+ * write-up and demo. Each group of cards is a deck that swipes sideways at every width,
+ * like Experience.
  */
 /** How wide the Vaultie Trades trailer shows: the card less its padding, 610px at most. */
 const TRAILER_SIZES = '(min-width: 1024px) 610px, calc(100vw - 3.25rem)';
@@ -60,12 +60,16 @@ export function Projects({
         </div>
       )}
 
-      <ul className="deck deck-grid" aria-label="More projects">
+      <div className="wrap mt-6 flex flex-wrap items-center justify-between gap-4">
+        <h3 className="text-[clamp(1.75rem,5vw,2.125rem)] leading-[1.05]">More projects</h3>
+        <DeckButtons deckId="more" prevLabel="Previous project" nextLabel="Next project" />
+      </div>
+      <ul id="more" className="deck" aria-label="More projects">
         {others.map((project) => (
           <li key={project.id}>
             <article className="on-card card-face flex flex-col gap-2 rounded-[18px] p-5.5 shadow-[0_14px_28px_rgb(3_20_14/0.45)]">
               <p className="text-[13px] font-semibold text-ink-muted">{project.kind}</p>
-              <h3 className="text-[1.625rem] leading-[1.05] sm:text-[1.75rem]">{project.name}</h3>
+              <h4 className="text-[1.625rem] leading-[1.05] sm:text-[1.75rem]">{project.name}</h4>
               <p className="text-[15px] text-ink-soft">{project.summary}</p>
               <Highlights points={project.highlights} />
               <CardLinks links={project.links} />
@@ -81,9 +85,12 @@ export function Projects({
           </h3>
           <p className="text-[15px] text-mist">{earlierIntro}</p>
         </div>
-        <DeckButtons deckId="earlier" prevLabel="Previous project" nextLabel="Next project" />
+        <DeckButtons
+          deckId="earlier"
+          prevLabel="Previous earlier project"
+          nextLabel="Next earlier project"
+        />
       </div>
-      {/* A deck at every width, like Experience: older work to browse, not a wall of it. */}
       <ul id="earlier" className="deck" aria-label={`Earlier projects, ${span}`}>
         {earlier.map((item) => (
           <li key={item.id}>

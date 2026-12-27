@@ -497,20 +497,6 @@
     overflow: visible;
     scroll-snap-type: none;
   }
-  /* Project decks become grids once there is room for them. */
-  @media (min-width: 768px) {
-    .deck-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
-      gap: 0.875rem;
-      overflow: visible;
-      scroll-snap-type: none;
-      padding-bottom: 0;
-    }
-    .deck-grid > li {
-      flex: none;
-    }
-  }
 
   /*
    * The hero's card: a playing card with my photo, my initials in two corners and a
