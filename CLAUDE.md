@@ -60,10 +60,11 @@ Code:
 
 - Never lower a threshold (coverage, Lighthouse, `--max-warnings=0`) or disable a lint rule to get a change through. Fix the cause, or ask.
 - The Lighthouse gate sets its CPU slowdown to the machine's own speed, in proportion both ways, so every run tests the same phone (the owner's call, 2026-12-22). The bar stays 100. Never tune `TYPICAL_RATING` to get a change through: it is the median of real CI machines.
-- Pin every dependency to an exact version, and use the latest stable release (the owner's call, 2026-11-28). Hold one back only when a peer dependency blocks it, and list it here:
+- Pin every dependency to an exact version, and use the latest stable release (the owner's call, 2026-11-28). Hold one back only when a peer dependency blocks it, or when it would break or change the page, and list it here:
   - `typescript` 6.0.x, not 7: typescript-eslint supports TypeScript below 6.1.
   - `eslint` 9.x, not 10: eslint-config-next's bundled react, import and jsx-a11y plugins support ESLint up to 9.
-    Each hold is also an `ignore` in `.github/dependabot.yml`, so Dependabot doesn't open pull requests that can't pass. Lift both together when the blocker supports the new major.
+  - `@fontsource/big-shoulders` and `@fontsource/hanken-grotesk` 5.3.x, not 6: version 6 has no WOFF files, which the link preview and the icons are drawn with (Next's `ImageResponse` can't read WOFF2), and its Big Shoulders is about 5% narrower, so every heading would change (checked 2026-12-27).
+    Each hold is also an `ignore` in `.github/dependabot.yml`, so Dependabot doesn't open pull requests that can't pass. Lift each when its blocker is gone, `typescript` and `eslint` together.
 - Node is the latest LTS, 26 (the owner's call, 2026-12-21): `.nvmrc`, `engines` and `@types/node` move together. CI and the deploy read `.nvmrc`.
 - Check `npm outdated` before starting new work; it should list only the holds above.
 - New logic gets a unit test; new UI gets an e2e or axe check when it changes what people see.
