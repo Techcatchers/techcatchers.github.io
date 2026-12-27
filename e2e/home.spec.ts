@@ -625,6 +625,13 @@ test.describe('every screen size', () => {
         expect(new Set(offsets).size, `${label}: ${offsets.join(', ')}`).toBe(1);
       }
 
+      // Every video's play button is one size, the trailer's too.
+      const plays = await page
+        .locator('.film .play i')
+        .evaluateAll((buttons) => buttons.map((button) => (button as HTMLElement).offsetWidth));
+      expect(plays.length).toBeGreaterThanOrEqual(4);
+      expect(new Set(plays), 'play buttons').toEqual(new Set([screen.width < 768 ? 48 : 56]));
+
       // No heading's lines touch, however its words wrap at this width.
       expect(await touchingHeadingLines(page)).toEqual([]);
 
