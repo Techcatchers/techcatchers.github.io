@@ -780,6 +780,11 @@
       transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
       background-color 0.2s ease;
   }
+  /* Smaller on a phone, so it doesn't cover the winning number on the trailer's cover. */
+  .film-vaultie .play i {
+    width: clamp(44px, 16cqi, 76px);
+    height: clamp(44px, 16cqi, 76px);
+  }
   .film .play svg {
     position: relative;
     width: 40%;
