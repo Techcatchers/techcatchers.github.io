@@ -174,7 +174,7 @@ describe('editorial rules', () => {
     );
   });
 
-  it('lead the open-source projects with INCEPTIQ, my own work', () => {
+  it('lead the open-source projects with InceptIQ, my own work', () => {
     const [first] = content.projects.filter((p) => !p.featured);
     expect(first?.id).toBe('inceptiq');
     expect(first?.credit).toBe('solo');

@@ -57,7 +57,7 @@
   },
   {
     "id": "inceptiq",
-    "name": "INCEPTIQ",
+    "name": "InceptIQ",
     "kind": "Open source, self-hosted",
     "summary": "One rulebook for a company's business logic. It plugs into code, databases, planning models and tools like Jira, with zero migration. See what a change would do, and get it signed before anyone builds it.",
     "highlights": [
