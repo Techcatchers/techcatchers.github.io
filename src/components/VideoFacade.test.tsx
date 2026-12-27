@@ -9,7 +9,6 @@ import { VideoFacade, watchUrl } from './VideoFacade';
 const video = {
   youtubeId: '-lkOjXBaiF8',
   title: 'Vaultie Trades: Card Tycoon trailer',
-  duration: '1:00',
   poster: '/images/vaultie-trailer.jpg',
 };
 

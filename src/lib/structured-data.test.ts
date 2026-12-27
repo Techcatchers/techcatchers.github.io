@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import { experience, profile, projects } from '@/content';
 import {
   gameJsonLd,
-  isoDuration,
   personJsonLd,
   serializeJsonLd,
   SITE_URL,
@@ -37,7 +36,7 @@ describe('personJsonLd', () => {
 });
 
 describe('gameJsonLd', () => {
-  it('describes Vaultie Trades as a VideoGame by me, on Android, with its trailer', () => {
+  it('describes Vaultie Trades as a VideoGame by me, on Android', () => {
     expect(gameJsonLd(vaultie)).toEqual({
       '@type': 'VideoGame',
       '@id': `${SITE_URL}#vaultie-trades`,
@@ -51,33 +50,21 @@ describe('gameJsonLd', () => {
       applicationCategory: 'GameApplication',
       gamePlatform: ['Android'],
       operatingSystem: ['Android'],
-      trailer: {
-        '@type': 'VideoObject',
-        name: 'Vaultie Trades: Card Tycoon trailer',
-        description: vaultie.summary,
-        thumbnailUrl: `${SITE_URL}images/vaultie-trailer.jpg`,
-        uploadDate: '2026-12-23T07:43:05+00:00',
-        duration: 'PT1M0S',
-        embedUrl: 'https://www.youtube-nocookie.com/embed/-lkOjXBaiF8',
-      },
     });
   });
 
-  it('adds iOS once there is an App Store link, and no trailer without its upload date', () => {
-    const video = vaultie.video && { ...vaultie.video, uploaded: undefined };
+  it('adds iOS once there is an App Store link', () => {
     const data = gameJsonLd({
       ...vaultie,
-      video,
       links: [...vaultie.links, { label: 'App Store', href: 'https://apps.apple.com/app/id1' }],
     });
     expect(data.gamePlatform).toEqual(['Android', 'iOS']);
-    expect(data).not.toHaveProperty('trailer');
   });
 
   it('describes only games, with no store or video when there are none', () => {
     expect(() => gameJsonLd({ ...vaultie, game: undefined })).toThrow(/no game details/);
     const bare = gameJsonLd({ ...vaultie, links: [], video: undefined });
-    for (const key of ['url', 'image', 'gamePlatform', 'trailer']) {
+    for (const key of ['url', 'image', 'gamePlatform']) {
       expect(bare).not.toHaveProperty(key);
     }
   });
@@ -117,15 +104,12 @@ describe('siteJsonLd', () => {
       'VideoGame',
     ]);
   });
-});
 
-describe('isoDuration', () => {
-  it.each([
-    ['1:00', 'PT1M0S'],
-    ['0:45', 'PT0M45S'],
-    ['12:05', 'PT12M5S'],
-  ])('turns %s into %s', (length, iso) => {
-    expect(isoDuration(length)).toBe(iso);
+  it('names no video: Google lists one only from a page made for it, and reports the rest', () => {
+    const search = { title: 'My portfolio', description: 'What I do.' };
+    const json = serializeJsonLd(siteJsonLd({ profile, roles: experience, projects, search }));
+    expect(vaultie.video).toBeDefined();
+    expect(json).not.toMatch(/VideoObject|embedUrl/);
   });
 });
 
