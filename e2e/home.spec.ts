@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 
 const WCAG = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 
@@ -384,47 +384,69 @@ test.describe('phone menu', () => {
   });
 });
 
+/** Waits until a deck has stopped sliding: an arrow turns inactive only as it arrives. */
+const settled = async (deck: Locator) => {
+  let last = -1;
+  await expect
+    .poll(
+      async () => {
+        const left = await deck.evaluate((node) => node.scrollLeft);
+        const still = left === last;
+        last = left;
+        return still;
+      },
+      { intervals: [150] },
+    )
+    .toBe(true);
+};
+
 test.describe('decks', () => {
   test('touch screens swipe the decks, with no arrows', async ({ page, isMobile }) => {
     test.skip(!isMobile, 'A phone');
     await page.goto('./');
-    for (const name of ['Next role', 'Previous role', 'Next project', 'Previous project']) {
-      await expect(page.getByRole('button', { name })).toBeHidden();
+    for (const name of ['role', 'project', 'earlier project']) {
+      await expect(page.getByRole('button', { name: `Next ${name}` })).toBeHidden();
+      await expect(page.getByRole('button', { name: `Previous ${name}` })).toBeHidden();
     }
     for (const deck of await deckPeeks(page)) {
       expect(deck, deck.name ?? '').toMatchObject({ scrolls: true, peeks: true });
     }
   });
 
-  test('the arrows move the Experience deck one card at a time, to the end', async ({
-    page,
-    isMobile,
-  }) => {
-    test.skip(isMobile, 'Touch screens swipe instead');
-    await page.goto('./');
-    const deck = page.getByRole('list', { name: 'Roles, newest first' });
-    const previous = page.getByRole('button', { name: 'Previous role' });
-    const next = page.getByRole('button', { name: 'Next role' });
-    await expect(previous).toHaveAttribute('aria-disabled', 'true');
-    await next.click();
-    await expect.poll(() => deck.evaluate((node) => node.scrollLeft)).toBeGreaterThan(200);
-    await expect(previous).toHaveAttribute('aria-disabled', 'false');
-    for (let press = 0; press < 8; press += 1) {
-      if ((await next.getAttribute('aria-disabled')) === 'true') break;
+  for (const { name, list, noun } of [
+    { name: 'Experience', list: 'Roles, newest first', noun: 'role' },
+    { name: 'More projects', list: 'More projects', noun: 'project' },
+  ]) {
+    test(`the arrows move the ${name} deck one card at a time, to the end`, async ({
+      page,
+      isMobile,
+    }) => {
+      test.skip(isMobile, 'Touch screens swipe instead');
+      await page.goto('./');
+      const deck = page.getByRole('list', { name: list });
+      const previous = page.getByRole('button', { name: `Previous ${noun}` });
+      const next = page.getByRole('button', { name: `Next ${noun}` });
+      await expect(previous).toHaveAttribute('aria-disabled', 'true');
       await next.click();
-      await page.waitForTimeout(400);
-    }
-    await expect(next).toHaveAttribute('aria-disabled', 'true');
-    // Inactive, not disabled: it keeps keyboard focus.
-    await expect(next).not.toHaveAttribute('disabled');
-    // The last card has come fully into the deck.
-    const inside = await deck.evaluate((node) => {
-      const view = node.getBoundingClientRect();
-      const last = node.lastElementChild?.getBoundingClientRect();
-      return last ? last.left >= view.left - 1 && last.right <= view.right + 1 : false;
+      await expect.poll(() => deck.evaluate((node) => node.scrollLeft)).toBeGreaterThan(200);
+      await expect(previous).toHaveAttribute('aria-disabled', 'false');
+      for (let press = 0; press < 8; press += 1) {
+        await settled(deck);
+        if ((await next.getAttribute('aria-disabled')) === 'true') break;
+        await next.click();
+      }
+      await expect(next).toHaveAttribute('aria-disabled', 'true');
+      // Inactive, not disabled: it keeps keyboard focus.
+      await expect(next).not.toHaveAttribute('disabled');
+      // The last card has come fully into the deck.
+      const inside = await deck.evaluate((node) => {
+        const view = node.getBoundingClientRect();
+        const last = node.lastElementChild?.getBoundingClientRect();
+        return last ? last.left >= view.left - 1 && last.right <= view.right + 1 : false;
+      });
+      expect(inside).toBe(true);
     });
-    expect(inside).toBe(true);
-  });
+  }
 
   test('an achievement links to its role, brought into view in the Experience deck', async ({
     page,
@@ -578,11 +600,11 @@ test.describe('every screen size', () => {
       }
 
       for (const deck of await deckPeeks(page)) {
-        const earlier = deck.name?.startsWith('Earlier projects') ?? false;
-        if (earlier && screen.width >= 1920) {
+        const projects = / projects/.test(deck.name ?? '');
+        if (projects && screen.width >= 1920) {
           // Wide enough for every card: nothing left to peek at.
           expect(deck.peeks, `${deck.name ?? ''} fits`).toBe(false);
-        } else if (deck.name === 'Roles, newest first' || earlier || screen.width < 768) {
+        } else if (deck.name === 'Roles, newest first' || projects || screen.width < 768) {
           expect(deck, deck.name ?? '').toMatchObject({ scrolls: true, peeks: true });
         } else {
           expect(deck.scrolls, `${deck.name ?? ''} is a grid`).toBe(false);
@@ -797,7 +819,7 @@ test.describe('Earlier projects demos', () => {
     await expect(deck.locator('.shot a, .shot button')).toHaveCount(0);
     // On a desktop, the arrows move the deck too.
     if (!isMobile) {
-      const next = page.getByRole('button', { name: 'Next project' });
+      const next = page.getByRole('button', { name: 'Next earlier project' });
       await expect(next).toHaveAttribute('aria-disabled', 'false');
       await next.click();
       await expect.poll(() => deck.evaluate((node) => node.scrollLeft)).toBeGreaterThan(100);

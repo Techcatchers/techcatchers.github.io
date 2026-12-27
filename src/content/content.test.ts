@@ -174,6 +174,13 @@ describe('editorial rules', () => {
     );
   });
 
+  it('lead the open-source projects with INCEPTIQ, my own work', () => {
+    const [first] = content.projects.filter((p) => !p.featured);
+    expect(first?.id).toBe('inceptiq');
+    expect(first?.credit).toBe('solo');
+    expect(first?.links.map((l) => l.href)).toEqual(['https://github.com/Techcatchers/inceptiq']);
+  });
+
   it('show the replay engine once, in the paper, not again as an achievement', () => {
     expect(content.achievements.some((a) => /regression/i.test(a.value))).toBe(false);
   });

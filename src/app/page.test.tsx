@@ -207,6 +207,7 @@ describe('home page', () => {
   it('lists the other projects, crediting co-written work, with links to the code', () => {
     const deck = within(screen.getByRole('list', { name: 'More projects' }));
     expect(deck.getAllByRole('article')).toHaveLength(projects.length - 1);
+    expect(deck.getAllByRole('heading', { level: 4 })[0]).toHaveTextContent('INCEPTIQ');
     expect(deck.getByRole('link', { name: '@mobimedia/core' })).toBeInTheDocument();
     expect(deck.getByText(/I co-wrote/)).toBeInTheDocument();
     expect(
