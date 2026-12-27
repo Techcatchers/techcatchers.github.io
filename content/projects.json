@@ -59,7 +59,7 @@
     "id": "inceptiq",
     "name": "INCEPTIQ",
     "kind": "Open source, self-hosted",
-    "summary": "One rulebook for a company's business logic, from its code, databases, planning models, project management tools like Jira and other plug-and-play integrations, with zero migration. Ask for a change in plain words, see what it touches and risks, and get it signed before anyone builds it.",
+    "summary": "One rulebook for a company's business logic. It plugs into code, databases, planning models and tools like Jira, with zero migration. See what a change would do, and get it signed before anyone builds it.",
     "highlights": [
       "It asks about anything your request leaves out, and consults the right departments. In our tests, it caught 97% of the missing details.",
       "Its numbers come from code, never an AI's guess: two models write it separately, and a third checks both."
