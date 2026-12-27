@@ -178,7 +178,11 @@ describe('editorial rules', () => {
     const [first] = content.projects.filter((p) => !p.featured);
     expect(first?.id).toBe('inceptiq');
     expect(first?.credit).toBe('solo');
-    expect(first?.links.map((l) => l.href)).toEqual(['https://github.com/Techcatchers/inceptiq']);
+    // The post with a real run first, then the code.
+    expect(first?.links.map((l) => l.href)).toEqual([
+      'https://github.com/Techcatchers/inceptiq/discussions/45',
+      'https://github.com/Techcatchers/inceptiq',
+    ]);
   });
 
   it('show the replay engine once, in the paper, not again as an achievement', () => {
@@ -189,7 +193,10 @@ describe('editorial rules', () => {
     const cards = [...content.projects, ...content.experience, ...content.archive];
     for (const card of cards) {
       const labels = card.links.map((link) => link.label);
-      const repos = card.links.filter((link) => link.href.startsWith('https://github.com/'));
+      // A repository's own page, not a post in it.
+      const repos = card.links.filter((link) =>
+        /^https:\/\/github\.com\/[^/]+\/[^/]+\/?$/.test(link.href),
+      );
       // A repository is always called Repository, and nothing follows it.
       for (const repo of repos) expect(repo.label, labels.join(', ')).toBe('Repository');
       if (repos.length > 0) expect(labels.at(-1), labels.join(', ')).toBe('Repository');

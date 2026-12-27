@@ -61,13 +61,17 @@
     "kind": "Open source, self-hosted",
     "summary": "One rulebook for all your company's business logic. It plugs into existing code, databases, planning models and ticketing systems like Jira, with zero migrations. Try out and sign off any change before it's built.",
     "highlights": [
-      "It asks about anything your change request leaves out, and consults the right departments. In our tests, it caught 97% of missing details.",
+      "It asks about anything your change request leaves out, and consults the right departments. In my tests, it caught 97% of missing details.",
       "Its numbers come from code, never an AI's guess: two models write it separately, and a third checks both."
     ],
     "stack": ["Python", "FastAPI", "Postgres", "Google ADK", "LiteLLM", "Next.js"],
     "credit": "solo",
     "featured": false,
     "links": [
+      {
+        "label": "How it works",
+        "href": "https://github.com/Techcatchers/inceptiq/discussions/45"
+      },
       {
         "label": "Repository",
         "href": "https://github.com/Techcatchers/inceptiq"
