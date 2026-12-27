@@ -345,7 +345,6 @@ describe('schema rules', () => {
     const video = {
       youtubeId: 'iy4ubzKB9iE',
       title: 'T',
-      duration: '2:03',
       poster: '/images/a.jpg',
     };
     const screenshot = { src: '/images/a.jpg', alt: 'A' };

@@ -111,16 +111,7 @@ const assetPath = z
 export const videoSchema = z.object({
   youtubeId: z.string().regex(/^[A-Za-z0-9_-]{11}$/, 'Not a YouTube video id'),
   title: nonEmpty,
-  duration: z.string().regex(/^\d{1,2}:\d{2}$/, 'Use m:ss'),
   poster: assetPath,
-  /** When YouTube records the upload, with its timezone, for the structured data. Never a guess. */
-  uploaded: z
-    .string()
-    .regex(
-      /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/,
-      'Use YYYY-MM-DDThh:mm:ss+00:00',
-    )
-    .optional(),
 });
 
 export const projectSchema = z.object({

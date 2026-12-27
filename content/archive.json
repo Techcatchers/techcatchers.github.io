@@ -12,7 +12,6 @@
     "video": {
       "youtubeId": "1lMAnxmsgKw",
       "title": "Doodle Live demo",
-      "duration": "4:55",
       "poster": "/images/doodle-live-demo.jpg"
     },
     "links": [
@@ -40,7 +39,6 @@
     "video": {
       "youtubeId": "iy4ubzKB9iE",
       "title": "Buddies demo",
-      "duration": "2:03",
       "poster": "/images/buddies-demo.jpg"
     },
     "links": []
@@ -58,7 +56,6 @@
     "video": {
       "youtubeId": "McJr1AOhyj8",
       "title": "Geeksters, the TCS Inframind 2018 case solution",
-      "duration": "22:31",
       "poster": "/images/geeksters-demo.jpg"
     },
     "links": [
